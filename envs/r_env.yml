@@ -1,0 +1,21 @@
+name: hypertension_r
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.3
+  - bioconductor-deseq2
+  - bioconductor-edger
+  - bioconductor-sva        # ComBat, SVA
+  - bioconductor-limma
+  - bioconductor-geoquery   # download GEO data in R
+  - bioconductor-biomart
+  - r-ggplot2
+  - r-pheatmap
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-ggrepel
+  - r-rcolorbrewer
+  - r-umap
