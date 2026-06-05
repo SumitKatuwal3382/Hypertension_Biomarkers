@@ -1,6 +1,7 @@
 name: hypertension_py
 channels:
   - conda-forge
+  - bioconda
   - defaults
 dependencies:
   - python=3.11
@@ -12,10 +13,14 @@ dependencies:
   - matplotlib
   - seaborn
   - jupyter
+  - statsmodels
   - pip
   - pip:
     - GEOparse           # download/parse GEO series files
+    - pydeseq2           # Python port of DESeq2 for normalization + DEGs
+    - combat-seq         # Python ComBat for batch correction
     - aif360             # AI Fairness 360
     - shap               # SHAP explanations
     - umap-learn
     - imbalanced-learn   # SMOTE for class imbalance
+    - adjustText         # non-overlapping labels on volcano plots

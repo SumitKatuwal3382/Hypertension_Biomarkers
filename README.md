@@ -27,65 +27,61 @@ Bias-aware machine-learning framework for identifying and experimentally validat
 
 ## Datasets
 
-| GEO ID | Description |
-|--------|-------------|
-| GSE164196 | Start here — largest / cleanest |
-| GSE303431 | |
-| GSE13015  | |
-| GSE54083  | |
-| GSE97210  | |
-| GSE117261 | |
+| GEO ID | Tissue | Platform | Samples | Race info | Notes |
+|--------|--------|----------|---------|-----------|-------|
+| GSE164196 | Cardiac left ventricle | RNA-seq | 29 | ✅ AA + CA | End-stage heart failure; hypertension as covariate |
+| GSE75360  | PBMC | Microarray (Illumina HT-12 v4) | 21 | ✅ AA + Caucasian | HTN vs normotensive women; best race×HTN design |
+| GSE74144  | White blood cells | Microarray (Agilent 44K) | 36 | — | HTN with/without LV remodeling |
+| GSE71994  | PBMC | Microarray (Affymetrix Gene 1.0 ST) | 40 | — | Controlled vs uncontrolled HTN |
+| GSE117261 | Lung | Microarray (Affymetrix Gene 1.0 ST) | 83 | — | Pulmonary arterial HTN (different disease — comparative only) |
 
-## Quickstart
+**Dropped (not hypertension-related):** GSE303431 (scleroderma), GSE13015 (septicemia), GSE54083 (aneurysms), GSE97210 (atherosclerosis)
 
-### 1. Set up environments
+## Quickstart (Python-only pipeline)
+
+### 1. Set up environment
 
 ```bash
-# R environment (DESeq2, edgeR, ComBat, GEOquery)
-conda env create -f envs/r_env.yml
-conda activate hypertension_r
-
-# Python environment (ML, SHAP, AI Fairness 360)
 conda env create -f envs/python_env.yml
 conda activate hypertension_py
 ```
 
-### 2. Download GSE164196 (start with one dataset)
+### 2. For each dataset — parse metadata, preprocess, DEGs, ML
 
 ```bash
-conda activate hypertension_py
-python scripts/01_download/download_geo.py --gse GSE164196
+# Step 1: Parse series matrix → metadata CSV
+python scripts/01_download/parse_series_matrix.py \
+  --matrix data/raw/<GSE_ID>/<GSE_ID>_series_matrix.txt
+
+# Step 2: Preprocess (log2 + filter + PCA)
+python scripts/02_preprocessing/preprocess.py \
+  --gse <GSE_ID> --already_normalized \
+  --condition_col hypertension --ancestry_col race
+
+# Step 3: DEG analysis
+python scripts/03_differential_expression/degs_pydeseq2.py \
+  --gse <GSE_ID> --already_normalized \
+  --condition_col hypertension --ancestry_col race
+
+# Step 4: ML + SHAP + fairness audit
+python scripts/04_ml_models/train_models.py \
+  --gse <GSE_ID> --condition_col hypertension --ancestry_col race
 ```
 
-Check `data/raw/GSE164196/` and `data/metadata/GSE164196_metadata.csv`. Confirm sample count matches the paper.
+Only move to the next dataset after PCA looks clean (no batch clusters remaining).
 
-### 3. Preprocess (normalize + batch-correct + PCA)
+### GSE164196 — column names
+`--condition_col hypertension  --ancestry_col race`
 
-```bash
-conda activate hypertension_r
-Rscript scripts/02_preprocessing/01_preprocess_single_dataset.R GSE164196
-```
-
-Outputs: `data/processed/GSE164196_counts_normalized.csv` + PCA plots in `results/figures/`.
-
-### 4. Differential expression
-
-```bash
-Rscript scripts/03_differential_expression/01_deseq2_degs.R GSE164196
-```
-
-Outputs: per-ancestry DEG tables in `results/tables/` + volcano plots in `results/figures/`.
-
-### 5. Repeat for remaining datasets one at a time
-
-Only move to the next dataset after the PCA looks clean (no batch clusters remaining).
+### GSE75360 — column names
+`--condition_col hypertension_status  --ancestry_col race`
 
 ## Analysis Pipeline Overview
 
 ```
-GEO Download → Normalize (VST/DESeq2) → Batch Correct (ComBat/SVA) → PCA QC
-    → DESeq2 DEGs (ancestry-stratified) → Feature Selection
-    → Fairness-Aware ML (RF / SVM / XGBoost / NN)
+GEO Download → Normalize (PyDESeq2 VST) → Batch Correct (ComBat) → PCA QC
+    → PyDESeq2 DEGs (ancestry-stratified) → Feature Selection
+    → Fairness-Aware ML (RF / SVM / XGBoost / MLP)
     → SHAP Explanations + AI Fairness 360 Audit
     → miRNA–mRNA Network Integration
     → qPCR Validation (15–25 top biomarkers)

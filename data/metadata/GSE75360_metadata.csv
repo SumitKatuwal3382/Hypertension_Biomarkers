@@ -1,0 +1,22 @@
+sample_id,title,gender,hypertension_status,race,tissue
+GSM1953895,PBMC_hypertensive_AA_case_1,Female,Hypertensive,African American,PBMC
+GSM1953896,PBMC_hypertensive_AA_case_2,Female,Hypertensive,African American,PBMC
+GSM1953897,PBMC_hypertensive_AA_case_3,Female,Hypertensive,African American,PBMC
+GSM1953898,PBMC_hypertensive_AA_case_4,Female,Hypertensive,African American,PBMC
+GSM1953899,PBMC_hypertensive_AA_case_5,Female,Hypertensive,African American,PBMC
+GSM1953900,PBMC_normotensive_AA_case_1,Female,Normotensive,African American,PBMC
+GSM1953901,PBMC_normotensive_AA_case_2,Female,Normotensive,African American,PBMC
+GSM1953902,PBMC_normotensive_AA_case_3,Female,Normotensive,African American,PBMC
+GSM1953903,PBMC_normotensive_AA_case_4,Female,Normotensive,African American,PBMC
+GSM1953904,PBMC_normotensive_AA_case_5,Female,Normotensive,African American,PBMC
+GSM1953905,PBMC_normotensive_AA_case_6,Female,Normotensive,African American,PBMC
+GSM1953906,PBMC_hypertensive_CAU_case_1,Female,Hypertensive,Caucasian,PBMC
+GSM1953907,PBMC_hypertensive_CAU_case_2,Female,Hypertensive,Caucasian,PBMC
+GSM1953908,PBMC_hypertensive_CAU_case_3,Female,Hypertensive,Caucasian,PBMC
+GSM1953909,PBMC_hypertensive_CAU_case_4,Female,Hypertensive,Caucasian,PBMC
+GSM1953910,PBMC_hypertensive_CAU_case_5,Female,Hypertensive,Caucasian,PBMC
+GSM1953911,PBMC_normotensive_CAU_case_1,Female,Normotensive,Caucasian,PBMC
+GSM1953912,PBMC_normotensive_CAU_case_2,Female,Normotensive,Caucasian,PBMC
+GSM1953913,PBMC_normotensive_CAU_case_3,Female,Normotensive,Caucasian,PBMC
+GSM1953914,PBMC_normotensive_CAU_case_4,Female,Normotensive,Caucasian,PBMC
+GSM1953915,PBMC_normotensive_CAU_case_5,Female,Normotensive,Caucasian,PBMC

@@ -1,0 +1,21 @@
+sample_id,title,tissue,gender,race,age,height,weight,sistolic_blood_pressure_in_a_sample,sistolic_blood_pressure_in_b_sample,diastolic_blood_pressure_in_a_sample,diastolic_blood_pressure_in_b_sample,hypertension_control,timepoint
+GSM1849376,"sample A, controlled hypertensive 7a",peripheral blood mononuclear cells,female,White,32,1.57,48.0,99,130,67,59,controlled,A
+GSM1849377,"sample A, uncontrolled hypertensive 6a",peripheral blood mononuclear cells,female,Brown/Mixed,36,1.65,106.7,148,135,93,87,uncontrolled,A
+GSM1849378,"sample A, controlled hypertensive 2a",peripheral blood mononuclear cells,male,White,38,1.85,116.2,115,108,82,80,controlled,A
+GSM1849379,"sample A, controlled hypertensive 14a",peripheral blood mononuclear cells,male,White,48,1.67,88.5,133,126,77,72,controlled,A
+GSM1849380,"sample A, uncontrolled hypertensive 13a",peripheral blood mononuclear cells,female,Black,52,1.53,55.4,162,136,97,91,uncontrolled,A
+GSM1849381,"sample A, uncontrolled hypertensive 16a",peripheral blood mononuclear cells,male,White,53,1.85,95.0,142,145,82,80,uncontrolled,A
+GSM1849382,"sample A, uncontrolled hypertensive 10a",peripheral blood mononuclear cells,female,Black,55,1.62,55.4,171,146,93,97,uncontrolled,A
+GSM1849383,"sample A, controlled hypertensive 11a",peripheral blood mononuclear cells,male,White,58,1.63,80.0,121,117,80,86,controlled,A
+GSM1849384,"sample A, uncontrolled hypertensive 19a",peripheral blood mononuclear cells,female,Brown/Mixed,59,1.51,69.7,162,157,98,89,uncontrolled,A
+GSM1849385,"sample A, uncontrolled hypertensive 1a",peripheral blood mononuclear cells,female,Brown/Mixed,59,1.6,78.0,147,144,84,93,uncontrolled,A
+GSM1849386,"sample A, uncontrolled hypertensive 4a",peripheral blood mononuclear cells,male,White,59,1.95,84.1,118,113,113,86,uncontrolled,A
+GSM1849387,"sample A, controlled hypertensive 17a",peripheral blood mononuclear cells,female,White,61,1.5,61.0,118,128,68,65,controlled,A
+GSM1849388,"sample A, controlled hypertensive 20a",peripheral blood mononuclear cells,male,White,62,1.7,62.9,129,130,83,83,controlled,A
+GSM1849389,"sample A, controlled hypertensive 8a",peripheral blood mononuclear cells,female,White,64,1.68,81.6,122,122,77,77,controlled,A
+GSM1849390,"sample A, controlled hypertensive 12a",peripheral blood mononuclear cells,female,White,66,1.62,69.0,102,93,72,78,controlled,A
+GSM1849391,"sample A, uncontrolled hypertensive 15a",peripheral blood mononuclear cells,male,White,68,1.7,97.5,166,159,108,93,uncontrolled,A
+GSM1849392,"sample A, controlled hypertensive 5a",peripheral blood mononuclear cells,female,White,69,1.65,67.2,119,127,60,84,controlled,A
+GSM1849393,"sample A, controlled hypertensive 3a",peripheral blood mononuclear cells,female,White,71,1.59,74.0,118,113,56,52,controlled,A
+GSM1849394,"sample A, uncontrolled hypertensive 9a",peripheral blood mononuclear cells,female,White,73,1.57,64.0,151,146,106,92,uncontrolled,A
+GSM1849395,"sample A, controlled hypertensive 18a",peripheral blood mononuclear cells,female,White,79,1.44,65.4,121,118,68,65,controlled,A
