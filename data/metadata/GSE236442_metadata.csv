@@ -1,0 +1,31 @@
+sample_id,title,tissue,group,hypertension,htn_group,ancestry
+GSM7545004,N1,blood,healthy,0,healthy,Chinese
+GSM7545005,N2,blood,healthy,0,healthy,Chinese
+GSM7545007,N3,blood,healthy,0,healthy,Chinese
+GSM7545008,N4,blood,healthy,0,healthy,Chinese
+GSM7545009,N5,blood,healthy,0,healthy,Chinese
+GSM7545010,N6,blood,healthy,0,healthy,Chinese
+GSM7545011,N7,blood,healthy,0,healthy,Chinese
+GSM7545013,N8,blood,healthy,0,healthy,Chinese
+GSM7545014,N9,blood,healthy,0,healthy,Chinese
+GSM7545015,N10,blood,healthy,0,healthy,Chinese
+GSM7545016,EH1,blood,hypertensive patient,1,EH,Chinese
+GSM7545018,EH2,blood,hypertensive patient,1,EH,Chinese
+GSM7545019,EH3,blood,hypertensive patient,1,EH,Chinese
+GSM7545020,EH4,blood,hypertensive patient,1,EH,Chinese
+GSM7545021,EH5,blood,hypertensive patient,1,EH,Chinese
+GSM7545022,EH6,blood,hypertensive patient,1,EH,Chinese
+GSM7545024,EH7,blood,hypertensive patient,1,EH,Chinese
+GSM7545025,EH8,blood,hypertensive patient,1,EH,Chinese
+GSM7545026,EH9,blood,hypertensive patient,1,EH,Chinese
+GSM7545027,EH10,blood,hypertensive patient,1,EH,Chinese
+GSM7545029,RH1,blood,resistant hypertension,1,RH,Chinese
+GSM7545030,RH2,blood,resistant hypertension,1,RH,Chinese
+GSM7545031,RH3,blood,resistant hypertension,1,RH,Chinese
+GSM7545032,RH4,blood,resistant hypertension,1,RH,Chinese
+GSM7545033,RH5,blood,resistant hypertension,1,RH,Chinese
+GSM7545034,RH6,blood,resistant hypertension,1,RH,Chinese
+GSM7545036,RH7,blood,resistant hypertension,1,RH,Chinese
+GSM7545037,RH8,blood,resistant hypertension,1,RH,Chinese
+GSM7545038,RH9,blood,resistant hypertension,1,RH,Chinese
+GSM7545040,RH10,blood,resistant hypertension,1,RH,Chinese

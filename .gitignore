@@ -1,0 +1,15 @@
+# Raw GEO downloads — re-downloadable from GEO
+data/raw/
+
+# Large raw Excel file
+data/GSE164196_RNA.Seq_CHAAMPS.xlsx
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+
+# OS
+.DS_Store
