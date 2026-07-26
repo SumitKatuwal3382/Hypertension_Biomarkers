@@ -1,0 +1,17 @@
+ancestry,model,n,n_htn,n_ctrl,auroc,ci_lo,ci_hi,ci_width
+African American,RandomForest,491,381,110,0.823,0.783,0.86,0.077
+African American,XGBoost,491,381,110,0.823,0.786,0.858,0.071
+African American,SVM,491,381,110,0.762,0.713,0.809,0.095
+African American,MLP,491,381,110,0.78,0.735,0.827,0.092
+Chinese,RandomForest,30,20,10,0.98,0.921,1.0,0.079
+Chinese,XGBoost,30,20,10,0.835,0.643,0.991,0.348
+Chinese,SVM,30,20,10,0.98,0.911,1.0,0.089
+Chinese,MLP,30,20,10,0.96,0.847,1.0,0.153
+European,RandomForest,36,28,8,0.688,0.512,0.862,0.349
+European,XGBoost,36,28,8,0.542,0.309,0.794,0.486
+European,SVM,36,28,8,0.375,0.165,0.6,0.435
+European,MLP,36,28,8,0.607,0.388,0.805,0.416
+Caucasian,RandomForest,21,10,11,0.436,0.164,0.709,0.546
+Caucasian,XGBoost,21,10,11,0.691,0.437,0.899,0.462
+Caucasian,SVM,21,10,11,0.218,0.02,0.449,0.429
+Caucasian,MLP,21,10,11,0.491,0.231,0.755,0.523

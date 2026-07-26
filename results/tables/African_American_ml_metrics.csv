@@ -1,0 +1,5 @@
+auroc,accuracy,f1,n,n_htn,n_ctrl,model,ancestry
+0.835,0.788,0.877,491,381,110,RandomForest,African American
+0.77,0.772,0.871,491,381,110,SVM,African American
+0.826,0.804,0.881,491,381,110,XGBoost,African American
+0.78,0.774,0.857,491,381,110,MLP,African American

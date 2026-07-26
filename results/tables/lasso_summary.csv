@@ -1,0 +1,4 @@
+ancestry,n_samples,n_selected_genes,in_sample_auroc
+African American,491,689,1.0
+Chinese,30,116,1.0
+European,36,106,1.0

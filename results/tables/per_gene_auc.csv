@@ -1,0 +1,40 @@
+ancestry,gene,auroc,n,evidence,color
+African American,ARHGDIA,0.639,491,FDR-significant,#4e79a7
+African American,DEFA1,0.6534,491,FDR-significant,#4e79a7
+African American,HBG2,0.599,491,FDR-significant,#4e79a7
+African American,HBM,0.6603,491,FDR-significant,#4e79a7
+African American,IFI27,0.5988,491,FDR-significant,#4e79a7
+African American,LINGO3,0.6018,491,FDR-significant,#4e79a7
+African American,MIDN,0.6301,491,FDR-significant,#4e79a7
+African American,PPDPF,0.6204,491,FDR-significant,#4e79a7
+African American,RAB11B,0.5884,491,FDR-significant,#4e79a7
+Chinese,BCL2L1,0.955,30,FDR-significant,#e15759
+Chinese,FKBP8,0.975,30,FDR-significant,#e15759
+Chinese,GATA1,0.98,30,FDR-significant,#e15759
+Chinese,GMPR,0.96,30,FDR-significant,#e15759
+Chinese,GPX1,0.985,30,FDR-significant,#e15759
+Chinese,GUK1,0.98,30,FDR-significant,#e15759
+Chinese,GYPC,0.985,30,FDR-significant,#e15759
+Chinese,HAGH,0.97,30,FDR-significant,#e15759
+Chinese,IGKJ4,0.9,30,FDR-significant,#e15759
+Chinese,MT-TC,0.94,30,FDR-significant,#e15759
+Chinese,MT-TN,0.945,30,FDR-significant,#e15759
+Chinese,MYL4,0.965,30,FDR-significant,#e15759
+Chinese,MYL9,0.95,30,FDR-significant,#e15759
+Chinese,NT5M,0.985,30,FDR-significant,#e15759
+Chinese,PDZK1IP1,0.98,30,FDR-significant,#e15759
+Chinese,PRDX5,0.95,30,FDR-significant,#e15759
+Chinese,RETN,0.975,30,FDR-significant,#e15759
+Chinese,RUNDC3A,0.99,30,FDR-significant,#e15759
+Chinese,SERF2,0.965,30,FDR-significant,#e15759
+Chinese,SHARPIN,0.99,30,FDR-significant,#e15759
+Chinese,SHISA4,0.99,30,FDR-significant,#e15759
+Chinese,TREML1,0.98,30,FDR-significant,#e15759
+Chinese,TSTA3,0.98,30,FDR-significant,#e15759
+Chinese,UBXN6,0.985,30,FDR-significant,#e15759
+European,C14orf162,0.7232,36,nominal (exploratory),#59a14f
+European,HBB,0.7411,36,nominal (exploratory),#59a14f
+European,HBD,0.7188,36,nominal (exploratory),#59a14f
+European,TREML1,0.692,36,nominal (exploratory),#59a14f
+European,WBSCR17,0.6808,36,nominal (exploratory),#59a14f
+Caucasian,IL1A,0.5636,21,nominal (exploratory),#f28e2b

@@ -2,19 +2,21 @@
 Merge multiple blood-based hypertension datasets and apply ComBat batch correction.
 
 Datasets merged:
-  GSE236442 — Chinese blood RNA-seq  (10 healthy, 20 HTN)
-  GSE75360  — AA/Caucasian PBMC microarray (11 normotensive, 10 HTN)
+  GSE236442    — Chinese blood RNA-seq              (10 healthy, 20 HTN)
+  GSE75360     — AA/Caucasian PBMC microarray       (11 normotensive, 10 HTN)
+  GENE_FORECAST — African American whole blood RNA-seq (110 normotensive, 381 HTN)
+  GSE74144     — European WBC Agilent microarray    (8 controls, 28 HTN)
 
 Steps:
-  1. Map both datasets to gene symbols
-  2. Find shared genes
+  1. Map all datasets to gene symbols
+  2. Find shared genes across all three
   3. Concatenate into a single matrix
   4. Apply ComBat with dataset-of-origin as batch variable
   5. Save merged expression + metadata to data/processed/
 
 Output:
-  data/processed/merged_blood_HTN_expression.csv
-  data/metadata/merged_blood_HTN_metadata.csv
+  data/processed/merged_v3_blood_HTN_expression.csv
+  data/metadata/merged_v3_blood_HTN_metadata.csv
 
 Usage:
     python merge_combat.py
@@ -43,8 +45,8 @@ RAW_DIR   = os.path.join(BASE, "data", "raw")
 TABLE_DIR = os.path.join(BASE, "results", "tables")
 FIG_DIR   = os.path.join(BASE, "results", "figures")
 
-MERGED_EXPR = os.path.join(PROC_DIR, "merged_blood_HTN_expression.csv")
-MERGED_META = os.path.join(META_DIR,  "merged_blood_HTN_metadata.csv")
+MERGED_EXPR = os.path.join(PROC_DIR, "merged_v3_blood_HTN_expression.csv")
+MERGED_META = os.path.join(META_DIR,  "merged_v3_blood_HTN_metadata.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -146,13 +148,23 @@ def main():
     log.info(f"Ensembl map: {len(ensembl_map)} entries  |  Probe map: {len(probe_map)} entries")
 
     # ── Load + map ──────────────────────────────────────────────────────────
+    # (cond_col, anc_col) — condition and ancestry column names per dataset
     datasets = {
-        "GSE236442": ("hypertension", "ancestry"),
-        "GSE75360":  ("hypertension_status", "race"),
+        "GSE236442":     ("hypertension",        "ancestry"),
+        "GSE75360":      ("hypertension_status",  "race"),
+        "GENE_FORECAST": ("hypertension",         "ancestry"),
+        "GSE74144":      ("hypertension",         "ancestry"),
     }
 
     exprs = {}
     metas = {}
+
+    CMAP = {"Hypertensive": 1, "Normotensive": 0,
+            "hypertensive patient": 1, "healthy": 0,
+            "resistant hypertension": 1,
+            "HYPERTENSION": 1, "NO_HYPERTENSION": 0,
+            "hypertensive": 1, "control": 0,
+            0: 0, 1: 1, "0": 0, "1": 1}
 
     for gse, (cond_col, anc_col) in datasets.items():
         log.info(f"\nLoading {gse} ...")
@@ -163,13 +175,13 @@ def main():
         log.info(f"  {gse}: {expr.shape[0]} genes × {expr.shape[1]} samples after mapping")
 
         # Standardise condition → binary 0/1
-        CMAP = {"Hypertensive": 1, "Normotensive": 0,
-                "hypertensive patient": 1, "healthy": 0,
-                "resistant hypertension": 1,
-                0: 0, 1: 1, "0": 0, "1": 1}
         meta["hypertension_bin"] = (
-            meta[cond_col].map(CMAP).fillna(meta[cond_col].astype(str)
-            .map(lambda v: 1 if "hypert" in v.lower() else (0 if "norm" in v.lower() or "health" in v.lower() else np.nan)))
+            meta[cond_col].map(CMAP).fillna(
+                meta[cond_col].astype(str).map(
+                    lambda v: 1 if "hypert" in v.lower()
+                    else (0 if "norm" in v.lower() or "health" in v.lower() else np.nan)
+                )
+            )
         ).astype(float)
 
         # Standardise ancestry column
@@ -179,9 +191,9 @@ def main():
         exprs[gse] = expr
         metas[gse] = meta[["hypertension_bin", "ancestry", "dataset"]]
 
-    # ── Shared genes ────────────────────────────────────────────────────────
-    shared = sorted(set(exprs["GSE236442"].index) & set(exprs["GSE75360"].index))
-    log.info(f"\nShared gene symbols: {len(shared)}")
+    # ── Shared genes across ALL datasets ────────────────────────────────────
+    shared = sorted(set.intersection(*[set(exprs[d].index) for d in datasets]))
+    log.info(f"\nShared gene symbols across {len(datasets)} datasets: {len(shared)}")
 
     # ── Concatenate ─────────────────────────────────────────────────────────
     all_samples = []
@@ -253,7 +265,13 @@ def main():
 
     meta_combined.reset_index().rename(columns={"index": "sample_id"}).to_csv(MERGED_META, index=False)
     log.info(f"Merged metadata  → {MERGED_META}")
-    log.info("\nDone. Run train_models.py with --gse merged_blood_HTN next.")
+    # Copy for train_models.py naming convention
+    import shutil
+    proc_copy = os.path.join(PROC_DIR, "merged_v3_blood_HTN_processed.csv")
+    shutil.copy(MERGED_EXPR, proc_copy)
+    log.info(f"Processed copy  → {proc_copy}")
+
+    log.info("\nDone. Run train_models.py with --gse merged_v3_blood_HTN next.")
 
 
 if __name__ == "__main__":

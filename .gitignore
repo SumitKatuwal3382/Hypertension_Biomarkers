@@ -4,6 +4,20 @@ data/raw/
 # Large raw Excel file
 data/GSE164196_RNA.Seq_CHAAMPS.xlsx
 
+# Large processed files (>100 MB — use preprocessing scripts to regenerate)
+data/processed/GENE_FORECAST_processed.csv
+
+# Intermediate merged matrices (v1 and v2 — superseded by v3)
+data/processed/merged_blood_HTN_expression.csv
+data/processed/merged_blood_HTN_processed.csv
+data/processed/merged_v2_blood_HTN_expression.csv
+data/processed/merged_v2_blood_HTN_processed.csv
+data/metadata/merged_blood_HTN_metadata.csv
+data/metadata/merged_v2_blood_HTN_metadata.csv
+
+# Redundant v3 processed file (scripts use expression.csv, not processed.csv)
+data/processed/merged_v3_blood_HTN_processed.csv
+
 # Python cache
 __pycache__/
 *.py[cod]
