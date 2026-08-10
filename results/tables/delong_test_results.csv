@@ -1,0 +1,3 @@
+comparison,AUROC_1,AUROC_2,delta,z,p_value
+9-gene panel vs Age+Sex,0.741,0.635,0.106,2.75,0.006
+Stability-15 vs Age+Sex,0.84,0.635,0.205,5.8,0.0
