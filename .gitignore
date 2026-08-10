@@ -1,29 +1,29 @@
-# Raw GEO downloads — re-downloadable from GEO
+# ── Raw data (re-downloadable from GEO / dbGaP) ───────────────────────────────
 data/raw/
-
-# Large raw Excel file
 data/GSE164196_RNA.Seq_CHAAMPS.xlsx
 
-# Large processed files (>100 MB — use preprocessing scripts to regenerate)
-data/processed/GENE_FORECAST_processed.csv
+# ── Large processed files (regenerate with preprocessing scripts) ─────────────
+data/processed/
 
-# Intermediate merged matrices (v1 and v2 — superseded by v3)
-data/processed/merged_blood_HTN_expression.csv
-data/processed/merged_blood_HTN_processed.csv
-data/processed/merged_v2_blood_HTN_expression.csv
-data/processed/merged_v2_blood_HTN_processed.csv
+# ── Stale merged-cohort metadata (project is now AA-only) ────────────────────
 data/metadata/merged_blood_HTN_metadata.csv
 data/metadata/merged_v2_blood_HTN_metadata.csv
+data/metadata/merged_v3_blood_HTN_metadata.csv
+data/metadata/GSE164196_metadata.csv
+data/metadata/GSE236442_metadata.csv
+data/metadata/GSE71994_metadata.csv
+data/metadata/GSE74144_metadata.csv
 
-# Redundant v3 processed file (scripts use expression.csv, not processed.csv)
-data/processed/merged_v3_blood_HTN_processed.csv
-
-# Python cache
+# ── Python cache ──────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
+*.pyc
 *.egg-info/
 .env
 .venv/
 
-# OS
+# ── OS / editor junk ──────────────────────────────────────────────────────────
 .DS_Store
+.claude/
+*.swp
+*.swo

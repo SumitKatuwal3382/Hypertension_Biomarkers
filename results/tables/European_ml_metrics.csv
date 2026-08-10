@@ -1,5 +1,0 @@
-auroc,accuracy,f1,n,n_htn,n_ctrl,model,ancestry
-0.688,0.694,0.814,36,28,8,RandomForest,European
-0.371,0.778,0.875,36,28,8,SVM,European
-0.779,0.861,0.918,36,28,8,XGBoost,European
-0.607,0.667,0.786,36,28,8,MLP,European

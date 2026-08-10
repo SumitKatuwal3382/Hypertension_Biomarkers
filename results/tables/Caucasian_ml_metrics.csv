@@ -1,5 +1,0 @@
-auroc,accuracy,f1,n,n_htn,n_ctrl,model,ancestry
-0.505,0.571,0.526,21,10,11,RandomForest,Caucasian
-0.155,0.524,0.286,21,10,11,SVM,Caucasian
-0.545,0.619,0.6,21,10,11,XGBoost,Caucasian
-0.491,0.476,0.476,21,10,11,MLP,Caucasian
