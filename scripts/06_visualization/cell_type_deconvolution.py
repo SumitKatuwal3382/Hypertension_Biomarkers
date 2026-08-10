@@ -104,8 +104,8 @@ CELL_COLORS = {
 
 
 def load_merged():
-    expr = pd.read_csv(os.path.join(PROC_DIR, "merged_v3_blood_HTN_expression.csv"), index_col=0)
-    meta = pd.read_csv(os.path.join(META_DIR,  "merged_v3_blood_HTN_metadata.csv"))
+    expr = pd.read_csv(os.path.join(PROC_DIR, "GENE_FORECAST_processed.csv"), index_col=0)
+    meta = pd.read_csv(os.path.join(META_DIR,  "GENE_FORECAST_metadata.csv"))
     if "sample_id" in meta.columns:
         meta = meta.set_index("sample_id")
     shared = expr.columns.intersection(meta.index)
@@ -113,13 +113,7 @@ def load_merged():
 
 
 def resolve_htn(meta):
-    y = meta["hypertension_bin"].map(CMAP_HTN).fillna(
-        meta["hypertension_bin"].astype(str).map(
-            lambda v: 1 if "hypert" in v.lower()
-            else (0 if any(k in v.lower() for k in ["norm","health","control"]) else np.nan)
-        )
-    )
-    return y
+    return meta["hypertension"].astype(float)
 
 
 def build_signature_matrix(expr_genes: pd.Index) -> pd.DataFrame:
@@ -182,9 +176,9 @@ def deconvolve(expr: pd.DataFrame, S: pd.DataFrame) -> pd.DataFrame:
 
 
 def plot_stacked_bar(props: pd.DataFrame, meta: pd.DataFrame, out_path: str):
-    """Stacked bar chart of cell type proportions, samples grouped by ancestry."""
+    """Stacked bar chart of cell type proportions, samples sorted by HTN status."""
     meta_aligned = meta.loc[props.index.intersection(meta.index)]
-    meta_aligned = meta_aligned.sort_values(["ancestry", "hypertension_bin"])
+    meta_aligned = meta_aligned.sort_values("hypertension")
     props = props.loc[meta_aligned.index]
 
     fig, ax = plt.subplots(figsize=(max(12, len(props) * 0.08), 5))
@@ -198,19 +192,16 @@ def plot_stacked_bar(props: pd.DataFrame, meta: pd.DataFrame, out_path: str):
     ax.set_xlim(-0.5, len(props) - 0.5)
     ax.set_ylim(0, 1)
     ax.set_ylabel("Estimated proportion", fontsize=9)
-    ax.set_xlabel(f"Samples (n={len(props)}, sorted by ancestry → HTN status)", fontsize=8)
-    ax.set_title("Immune Cell Type Deconvolution\n"
-                 "(NNLS with canonical blood cell markers)", fontsize=10)
+    ax.set_xlabel(f"African American samples (n={len(props)}, sorted by HTN status)", fontsize=8)
+    ax.set_title("Immune Cell Type Deconvolution — African American\n"
+                 "(GENE_FORECAST, NNLS with canonical blood cell markers)", fontsize=10)
     ax.set_xticks([])
 
-    # Ancestry dividers
-    prev_anc = None
-    for i, samp in enumerate(meta_aligned.index):
-        anc = meta_aligned.loc[samp, "ancestry"]
-        if anc != prev_anc:
-            ax.axvline(i - 0.5, color="black", linewidth=0.8, alpha=0.5)
-            ax.text(i, 1.02, anc[:10], fontsize=6, rotation=35, ha="left")
-            prev_anc = anc
+    # HTN / control divider
+    n_ctrl = (meta_aligned["hypertension"] == 0).sum()
+    ax.axvline(n_ctrl - 0.5, color="black", linewidth=1.2, linestyle="--", alpha=0.7)
+    ax.text(n_ctrl * 0.5, 1.02, "Control", fontsize=7, ha="center")
+    ax.text(n_ctrl + (len(meta_aligned) - n_ctrl) * 0.5, 1.02, "HTN", fontsize=7, ha="center")
 
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0),
               fontsize=7, framealpha=0.9)
@@ -280,29 +271,29 @@ def plot_htn_boxplots(props: pd.DataFrame, htn: pd.Series, out_path: str, top_n:
                  f"padj={r['padj']:.3e}  diff={r['diff']:+.4f}")
 
 
-def plot_ancestry_heatmap(props: pd.DataFrame, meta: pd.DataFrame, out_path: str):
-    """Mean cell proportion per ancestry (heatmap)."""
+def plot_htn_heatmap(props: pd.DataFrame, meta: pd.DataFrame, out_path: str):
+    """Mean cell proportion: HTN vs Control."""
     meta_aligned = meta.loc[props.index.intersection(meta.index)]
-    merged = props.join(meta_aligned[["ancestry"]])
-    mean_by_anc = merged.groupby("ancestry")[props.columns].mean()
+    merged = props.join(meta_aligned[["hypertension"]])
+    mean_by_htn = merged.groupby("hypertension")[props.columns].mean()
+    mean_by_htn.index = mean_by_htn.index.map({0: "Control", 1: "HTN"})
 
-    fig, ax = plt.subplots(figsize=(max(8, len(props.columns) * 0.7),
-                                    max(3, len(mean_by_anc) * 0.6)))
-    vmax = mean_by_anc.values.max()
-    im = ax.imshow(mean_by_anc.values, cmap="YlOrRd",
+    fig, ax = plt.subplots(figsize=(max(8, len(props.columns) * 0.7), 2.5))
+    vmax = mean_by_htn.values.max()
+    im = ax.imshow(mean_by_htn.values, cmap="YlOrRd",
                    vmin=0, vmax=vmax, aspect="auto")
 
     ax.set_xticks(range(len(props.columns)))
     ax.set_xticklabels(props.columns, rotation=40, ha="right", fontsize=8)
-    ax.set_yticks(range(len(mean_by_anc)))
-    ax.set_yticklabels(mean_by_anc.index, fontsize=9)
-    ax.set_title("Mean Immune Cell Proportions by Ancestry\n"
-                 "(NNLS deconvolution, ComBat-corrected expression)", fontsize=9)
+    ax.set_yticks(range(len(mean_by_htn)))
+    ax.set_yticklabels(mean_by_htn.index, fontsize=9)
+    ax.set_title("Mean Immune Cell Proportions: HTN vs Control\n"
+                 "African American (GENE_FORECAST, NNLS deconvolution)", fontsize=9)
     plt.colorbar(im, ax=ax, fraction=0.02, pad=0.02, label="Mean proportion")
     plt.tight_layout()
     plt.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close()
-    log.info(f"Ancestry heatmap → {out_path}")
+    log.info(f"HTN heatmap → {out_path}")
 
 
 def main():
@@ -350,8 +341,8 @@ def main():
                      os.path.join(FIG_DIR, "cell_type_barplot.png"))
     plot_htn_boxplots(props, htn,
                       os.path.join(FIG_DIR, "cell_type_htn_boxplot.png"))
-    plot_ancestry_heatmap(props, meta,
-                          os.path.join(FIG_DIR, "cell_type_ancestry_heatmap.png"))
+    plot_htn_heatmap(props, meta,
+                     os.path.join(FIG_DIR, "cell_type_htn_heatmap.png"))
 
     log.info("\nDone.")
 

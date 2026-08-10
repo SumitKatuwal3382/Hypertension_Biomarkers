@@ -44,9 +44,6 @@ os.makedirs(FIG_DIR,   exist_ok=True)
 
 ANCESTRIES = {
     "African_American": "African American",
-    "Chinese":          "Chinese",
-    "European":         "European",
-    "Caucasian":        "Caucasian",
 }
 
 SOURCES = ["GO:BP", "GO:MF", "KEGG"]

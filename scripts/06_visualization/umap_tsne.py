@@ -35,26 +35,15 @@ META_DIR  = os.path.join(BASE, "data", "metadata")
 FIG_DIR   = os.path.join(BASE, "results", "figures")
 os.makedirs(FIG_DIR, exist_ok=True)
 
-ANCESTRY_COLORS = {
-    "African American": "#4e79a7",
-    "Chinese":          "#e15759",
-    "European":         "#59a14f",
-    "Caucasian":        "#f28e2b",
-}
 HTN_COLORS = {1: "#d62728", 0: "#1f77b4"}
 HTN_LABELS = {1: "Hypertensive", 0: "Normotensive"}
 
 
 def load_merged():
-    expr = pd.read_csv(os.path.join(PROC_DIR, "merged_v3_blood_HTN_expression.csv"), index_col=0)
-    meta = pd.read_csv(os.path.join(META_DIR,  "merged_v3_blood_HTN_metadata.csv"))
-
-    # Standardise column names
+    expr = pd.read_csv(os.path.join(PROC_DIR, "GENE_FORECAST_processed.csv"), index_col=0)
+    meta = pd.read_csv(os.path.join(META_DIR,  "GENE_FORECAST_metadata.csv"))
     if "sample_id" in meta.columns:
         meta = meta.set_index("sample_id")
-    elif meta.index.name != "sample_id":
-        meta.index.name = "sample_id"
-
     shared = expr.columns.intersection(meta.index)
     expr   = expr[shared]
     meta   = meta.loc[shared]
@@ -110,24 +99,19 @@ def main():
     sc = StandardScaler()
     X_sc = sc.fit_transform(X)
 
-    ancestry = meta["ancestry"].fillna("Unknown").tolist()
-    htn_raw  = meta["hypertension_bin"].fillna(-1)
-    htn      = htn_raw.astype(int).tolist()
+    htn_raw   = meta["hypertension"].fillna(-1).astype(int)
+    htn       = htn_raw.tolist()
     htn_label = [HTN_LABELS.get(h, "Unknown") for h in htn]
+    htn_palette = {HTN_LABELS[k]: v for k, v in HTN_COLORS.items()}
 
     # ── PCA ──────────────────────────────────────────────────────────────────
     log.info("Running PCA ...")
     pca_coords = reduce(X_sc, "pca")
     pca_var    = PCA(n_components=2, random_state=42).fit(X_sc).explained_variance_ratio_ * 100
 
-    scatter(pca_coords, ancestry, ANCESTRY_COLORS,
-            "PCA — Blood HTN Samples by Ancestry\n(ComBat batch-corrected)",
-            f"PC1 ({pca_var[0]:.1f}%)", f"PC2 ({pca_var[1]:.1f}%)",
-            os.path.join(FIG_DIR, "pca_by_ancestry.png"))
-
-    htn_palette = {HTN_LABELS[k]: v for k, v in HTN_COLORS.items()}
     scatter(pca_coords, htn_label, htn_palette,
-            "PCA — Blood HTN Samples by Condition\n(ComBat batch-corrected)",
+            f"PCA — African American Blood HTN (n={len(meta)})\n"
+            f"GENE_FORECAST cohort (top-2000 variable genes)",
             f"PC1 ({pca_var[0]:.1f}%)", f"PC2 ({pca_var[1]:.1f}%)",
             os.path.join(FIG_DIR, "pca_by_condition.png"))
 
@@ -135,13 +119,9 @@ def main():
     log.info("Running t-SNE (PCA→50→t-SNE) ...")
     tsne_coords = reduce(X_sc, "tsne")
 
-    scatter(tsne_coords, ancestry, ANCESTRY_COLORS,
-            "t-SNE — Blood HTN Samples by Ancestry\n(ComBat batch-corrected, top-2000 variable genes)",
-            "t-SNE 1", "t-SNE 2",
-            os.path.join(FIG_DIR, "tsne_by_ancestry.png"))
-
     scatter(tsne_coords, htn_label, htn_palette,
-            "t-SNE — Blood HTN Samples by Condition\n(ComBat batch-corrected, top-2000 variable genes)",
+            f"t-SNE — African American Blood HTN (n={len(meta)})\n"
+            f"GENE_FORECAST cohort (top-2000 variable genes)",
             "t-SNE 1", "t-SNE 2",
             os.path.join(FIG_DIR, "tsne_by_condition.png"))
 

@@ -55,24 +55,6 @@ ANCESTRY_CONFIGS = {
         "color": "#4e79a7",
         "reliable": True,
     },
-    "Chinese": {
-        "label": "Chinese",
-        "deg":   "Chinese_DEGs_all.csv",
-        "color": "#e15759",
-        "reliable": False,
-    },
-    "European": {
-        "label": "European",
-        "deg":   "European_DEGs_all.csv",
-        "color": "#59a14f",
-        "reliable": False,
-    },
-    "Caucasian": {
-        "label": "Caucasian",
-        "deg":   "Caucasian_DEGs_all.csv",
-        "color": "#f28e2b",
-        "reliable": False,
-    },
 }
 
 

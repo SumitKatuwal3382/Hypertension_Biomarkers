@@ -34,26 +34,10 @@ META_DIR  = os.path.join(BASE, "data", "metadata")
 TABLE_DIR = os.path.join(BASE, "results", "tables")
 FIG_DIR   = os.path.join(BASE, "results", "figures")
 
-CMAP_HTN = {
-    "Hypertensive": 1, "Normotensive": 0,
-    "hypertensive patient": 1, "healthy": 0,
-    "resistant hypertension": 1,
-    "HYPERTENSION": 1, "NO_HYPERTENSION": 0,
-    "hypertensive": 1, "control": 0,
-    0: 0, 1: 1, "0": 0, "1": 1,
-}
-
-ANCESTRY_COLORS = {
-    "African American": "#4e79a7",
-    "Chinese":          "#e15759",
-    "European":         "#59a14f",
-    "Caucasian":        "#f28e2b",
-}
-
 
 def load_merged():
-    expr = pd.read_csv(os.path.join(PROC_DIR, "merged_v3_blood_HTN_expression.csv"), index_col=0)
-    meta = pd.read_csv(os.path.join(META_DIR,  "merged_v3_blood_HTN_metadata.csv"))
+    expr = pd.read_csv(os.path.join(PROC_DIR, "GENE_FORECAST_processed.csv"), index_col=0)
+    meta = pd.read_csv(os.path.join(META_DIR,  "GENE_FORECAST_metadata.csv"))
     if "sample_id" in meta.columns:
         meta = meta.set_index("sample_id")
     shared = expr.columns.intersection(meta.index)
@@ -61,13 +45,7 @@ def load_merged():
 
 
 def resolve_htn(meta):
-    y = meta["hypertension_bin"].map(CMAP_HTN).fillna(
-        meta["hypertension_bin"].astype(str).map(
-            lambda v: 1 if "hypert" in v.lower()
-            else (0 if any(k in v.lower() for k in ["norm","health","control"]) else np.nan)
-        )
-    )
-    return y
+    return meta["hypertension"].astype(float)
 
 
 def main():
@@ -158,9 +136,9 @@ def main():
     top_paths = df_stat.head(30)["pathway"].tolist()
     heat_data = scores_T[top_paths]
 
-    # Sort samples by ancestry then HTN
+    # Sort samples by HTN status
     meta_aligned = meta.loc[heat_data.index.intersection(meta.index)]
-    meta_aligned = meta_aligned.sort_values(["ancestry", "hypertension_bin"])
+    meta_aligned = meta_aligned.sort_values("hypertension")
     heat_data    = heat_data.loc[meta_aligned.index]
 
     fig, ax = plt.subplots(figsize=(max(12, len(heat_data) * 0.06), 10))
@@ -171,19 +149,19 @@ def main():
     ax.set_yticks(range(len(top_paths)))
     ax.set_yticklabels([p[:50] for p in top_paths], fontsize=7)
     ax.set_xticks([])
-    ax.set_xlabel(f"Samples (n={len(heat_data)}, sorted by ancestry → HTN status)", fontsize=8)
+    ax.set_xlabel(f"African American samples (n={len(heat_data)}, sorted by HTN status)", fontsize=8)
     ax.set_title("ssGSEA Pathway Activity — MSigDB Hallmark\n"
-                 "(top 30 pathways by HTN vs control FDR, red=high activity)", fontsize=9)
+                 "African American (GENE_FORECAST, top 30 pathways by FDR)", fontsize=9)
     plt.colorbar(im, ax=ax, fraction=0.01, pad=0.02, label="ssGSEA score")
 
-    # Ancestry color bar at top
-    anc_colors = [ANCESTRY_COLORS.get(a, "#aaaaaa")
-                  for a in meta_aligned["ancestry"].fillna("Unknown")]
+    # HTN color bar at top
+    htn_colors = ["#d62728" if h == 1 else "#1f77b4"
+                  for h in meta_aligned["hypertension"].fillna(-1).astype(int)]
     ax2 = ax.inset_axes([0, 1.01, 1, 0.025])
     ax2.imshow([[(int(c[1:3],16)/255, int(c[3:5],16)/255, int(c[5:7],16)/255)
-                 for c in anc_colors]], aspect="auto")
+                 for c in htn_colors]], aspect="auto")
     ax2.set_xticks([]); ax2.set_yticks([])
-    ax2.set_title("Ancestry", fontsize=7, pad=2)
+    ax2.set_title("HTN (red) / Control (blue)", fontsize=7, pad=2)
 
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "ssgsea_heatmap.png"),

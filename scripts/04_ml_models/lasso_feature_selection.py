@@ -52,16 +52,6 @@ ANCESTRY_CONFIGS = {
         "expr": "GENE_FORECAST_processed.csv",
         "meta": "GENE_FORECAST_metadata.csv", "cond": "hypertension",
     },
-    "Chinese": {
-        "label": "Chinese", "color": "#e15759",
-        "expr": "GSE236442_processed.csv",
-        "meta": "GSE236442_metadata.csv", "cond": "hypertension",
-    },
-    "European": {
-        "label": "European", "color": "#59a14f",
-        "expr": "GSE74144_processed.csv",
-        "meta": "GSE74144_metadata.csv", "cond": "hypertension_bin",
-    },
 }
 
 
